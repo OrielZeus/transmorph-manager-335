@@ -1,0 +1,10 @@
+install_state/
+mpq/build/
+mpq/verify*/
+mpq/visual_source/
+*.backup_*
+*.zip
+*.rar
+*.7z
+Cache*
+*.log

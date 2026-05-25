@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transmorph SDK Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sdk-badge {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      z-index: 4;
+      padding: 6px 9px;
+      border: 1px solid #715116;
+      border-radius: 4px;
+      background: rgba(0,0,0,.58);
+      color: #ffd100;
+      font-size: 12px;
+    }
+    .canvas-viewer {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .fallback-model { display: none; }
+  </style>
+</head>
+<body>
+  <div class="sdk-badge">SDK visual local</div>
+  <div class="app">
+    <aside class="roster">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1>Transmorph</h1>
+          <p>SDK visual 3.3.5</p>
+        </div>
+      </div>
+
+      <div class="side-title">Personajes</div>
+      <div id="profileList" class="profile-list"></div>
+      <div class="side-actions">
+        <button id="newProfileBtn">Nuevo</button>
+        <button id="duplicateProfileBtn">Duplicar</button>
+      </div>
+
+      <div class="side-title">Codigo</div>
+      <textarea id="codeBox" class="code-box"></textarea>
+      <div class="side-actions">
+        <button id="exportBtn">Copiar</button>
+        <button id="importBtn">Importar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Apariencias</div>
+          <h2 id="profileTitle">Personaje</h2>
+        </div>
+        <div class="profile-controls">
+          <input id="profileName" type="text" />
+          <select id="classSelect"></select>
+          <select id="factionSelect">
+            <option value="Alliance">Alianza</option>
+            <option value="Horde">Horda</option>
+          </select>
+          <select id="raceSelect"></select>
+          <select id="genderSelect">
+            <option value="Male">Masculino</option>
+            <option value="Female">Femenino</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="stage">
+        <section class="library">
+          <div class="tabs">
+            <button id="tabSets" class="tab active">Conjuntos</button>
+            <button id="tabItems" class="tab">Objetos</button>
+          </div>
+          <div class="toolbar">
+            <input id="searchBox" type="text" placeholder="Buscar apariencia" />
+            <select id="classFilter"></select>
+            <select id="slotFilter"></select>
+          </div>
+          <div class="library-actions">
+            <button id="newSetBtn">Crear set</button>
+            <button id="clearSetBtn">Limpiar</button>
+          </div>
+          <div id="libraryList" class="library-list"></div>
+        </section>
+
+        <section class="viewer">
+          <div class="viewer-top">
+            <div>
+              <div id="setName" class="set-name">Set</div>
+              <div id="setSource" class="set-source">Fuente</div>
+            </div>
+            <a id="wowheadLink" class="wowhead-link" href="#" target="_blank">Wowhead</a>
+          </div>
+          <div class="model-box">
+            <canvas id="characterCanvas" class="canvas-viewer"></canvas>
+          </div>
+          <div id="validationBox" class="validation-box"></div>
+        </section>
+
+        <aside class="equipment">
+          <div class="panel-title">Equipo</div>
+          <div id="slotList" class="slot-list"></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="../data/classes.js"></script>
+  <script src="../data/sets.js"></script>
+  <script src="../data/profiles.js"></script>
+  <script src="../sdk/wowhead-sdk.js"></script>
+  <script src="../sdk/transmorph-sdk.js"></script>
+  <script src="sdk-app.js"></script>
+</body>
+</html>

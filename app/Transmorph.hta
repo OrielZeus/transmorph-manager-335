@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta charset="utf-8" />
+  <title>Transmorph</title>
+  <hta:application
+    id="TransmorphApp"
+    applicationname="Transmorph"
+    border="thin"
+    borderstyle="normal"
+    caption="yes"
+    contextmenu="no"
+    maximizebutton="yes"
+    minimizebutton="yes"
+    scroll="no"
+    singleinstance="yes"
+    sysmenu="yes"
+    windowstate="normal" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="roster">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1>Transmorph</h1>
+          <p>Probador visual 3.3.5</p>
+        </div>
+      </div>
+
+      <div class="side-title">Personajes</div>
+      <div id="profileList" class="profile-list"></div>
+
+      <div class="side-actions">
+        <button id="newProfileBtn">Nuevo personaje</button>
+        <button id="duplicateProfileBtn">Duplicar</button>
+      </div>
+
+      <div class="side-title">Codigo</div>
+      <textarea id="codeBox" class="code-box"></textarea>
+      <div class="side-actions">
+        <button id="exportBtn">Copiar codigo</button>
+        <button id="importBtn">Pegar/Importar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Apariencias</div>
+          <h2 id="profileTitle">Elmerus</h2>
+        </div>
+        <div class="profile-controls">
+          <input id="profileName" type="text" />
+          <select id="classSelect"></select>
+          <select id="factionSelect">
+            <option value="Alliance">Alianza</option>
+            <option value="Horde">Horda</option>
+          </select>
+          <select id="raceSelect"></select>
+          <select id="genderSelect">
+            <option value="Male">Masculino</option>
+            <option value="Female">Femenino</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="stage">
+        <section class="library">
+          <div class="tabs">
+            <button id="tabSets" class="tab active">Conjuntos</button>
+            <button id="tabItems" class="tab">Objetos</button>
+          </div>
+
+          <div class="toolbar">
+            <input id="searchBox" type="text" placeholder="Buscar apariencia" />
+            <select id="classFilter"></select>
+            <select id="slotFilter"></select>
+          </div>
+
+          <div class="library-actions">
+            <button id="newSetBtn">Crear set</button>
+            <button id="clearSetBtn">Limpiar set</button>
+          </div>
+
+          <div id="libraryList" class="library-list"></div>
+        </section>
+
+        <section class="viewer">
+          <div class="viewer-top">
+            <div>
+              <div id="setName" class="set-name">Set</div>
+              <div id="setSource" class="set-source">Fuente</div>
+            </div>
+            <a id="wowheadLink" class="wowhead-link" href="#" target="_blank">Ver en Wowhead</a>
+          </div>
+
+          <div class="model-box">
+            <iframe id="wowheadFrame" class="wowhead-frame"></iframe>
+            <div id="fallbackModel" class="fallback-model">
+              <div id="modelRace" class="model-race">Human Paladin</div>
+              <div class="model-silhouette">
+                <div id="helmGlow" class="glow helm"></div>
+                <div id="chestGlow" class="glow chest"></div>
+                <div id="weaponGlow" class="glow weapon"></div>
+              </div>
+              <div class="model-note">Vista local. El visor 3D usa Wowhead cuando hay conexion.</div>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box"></div>
+        </section>
+
+        <aside class="equipment">
+          <div class="panel-title">Probador</div>
+          <div id="slotList" class="slot-list"></div>
+
+          <div class="panel-title">Instalacion local</div>
+          <input id="wowPath" type="text" placeholder="Carpeta que contiene Wow.exe" />
+          <div class="install-actions">
+            <button id="browseWowBtn">Buscar WoW</button>
+            <button id="installBtn">Instalar</button>
+          </div>
+          <div id="installLog" class="install-log">Sin cambios aplicados.</div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="../data/classes.js"></script>
+  <script src="../data/sets.js"></script>
+  <script src="../data/profiles.js"></script>
+  <script src="transmorph.js"></script>
+</body>
+</html>

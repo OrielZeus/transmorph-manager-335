@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta charset="utf-8" />
+  <title>Transmorph Manager</title>
+  <hta:application
+    id="TransmorphManager"
+    applicationname="Transmorph Manager"
+    border="thin"
+    borderstyle="normal"
+    caption="yes"
+    contextmenu="no"
+    maximizebutton="yes"
+    minimizebutton="yes"
+    scroll="no"
+    singleinstance="yes"
+    sysmenu="yes"
+    windowstate="normal" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html, body { height: auto; min-height: 100%; overflow-y: auto; overflow-x: auto; }
+    .manager-app { display: grid; grid-template-columns: 320px minmax(980px, 1fr); min-height: 100vh; }
+    .manager-main { padding: 10px; min-width: 0; }
+    .manager-header { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .manager-card { border: 1px solid #6d4c18; border-radius: 6px; background: linear-gradient(rgba(22,17,12,.96), rgba(9,8,7,.98)); box-shadow: inset 0 0 0 1px #130d07, inset 0 0 22px rgba(0,0,0,.78); }
+    .form-stack { display: grid; gap: 8px; padding: 10px; }
+    .form-stack label { color: #ffd100; font-size: 12px; }
+    .manager-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 10px; }
+    .table-wrap { max-height: 58vh; min-height: 260px; overflow: auto; border-top: 1px solid #342513; border-bottom: 1px solid #342513; }
+    .replace-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1560px; }
+    .replace-table th, .replace-table td { border-bottom: 1px solid #342513; padding: 6px; text-align: left; vertical-align: middle; }
+    .replace-table th { position: sticky; top: 0; z-index: 1; color: #ffd100; background: #100b06; }
+    .replace-table input, .replace-table select { width: 100%; min-width: 74px; }
+    .replace-table input[type="checkbox"] { width: auto; min-width: 0; }
+    .log-box { height: 118px; resize: vertical; font-family: Consolas, monospace; font-size: 11px; color: #d8c894; white-space: pre; }
+    .status-line { color: #a99673; font-size: 12px; padding: 0 10px 10px; }
+    .small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .url-cell { display: grid; grid-template-columns: 1fr 34px; gap: 4px; }
+  </style>
+</head>
+<body>
+  <div class="manager-app">
+    <aside class="roster">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1>Transmorph</h1>
+          <p>Manager V1</p>
+        </div>
+      </div>
+
+      <div class="side-title">Configuracion</div>
+      <div class="manager-card form-stack">
+        <label>Carpeta WoW</label>
+        <input id="wowPath" value="D:\Firestorm\Ultimate WotLK Warmanes" />
+        <button id="browseWowBtn">Buscar WoW</button>
+        <label>CSV activo</label>
+        <input id="csvPath" value="D:\Firestorm\Transmorph\data\replacements.csv" />
+        <button id="loadCsvBtn">Recargar CSV</button>
+      </div>
+
+      <div class="side-title">Nuevo reemplazo</div>
+      <div class="manager-card form-stack">
+        <div class="small-grid">
+          <div>
+            <label>ID real</label>
+            <input id="newSource" value="10797" />
+          </div>
+          <div>
+            <label>ID visual</label>
+            <input id="newVisual" value="12535" />
+          </div>
+        </div>
+        <div class="small-grid">
+          <div>
+            <label>Nombre real</label>
+            <input id="newSourceName" value="Sopla Fuego" />
+          </div>
+          <div>
+            <label>Nombre visual</label>
+            <input id="newVisualName" value="Regla de Forja Maldita" />
+          </div>
+        </div>
+        <label>Slot</label>
+        <select id="newSlot"></select>
+        <label>Nota</label>
+        <input id="newNote" value="Nuevo reemplazo visual" />
+        <button id="addRowBtn">Agregar fila</button>
+      </div>
+
+      <div class="side-title">Log</div>
+      <textarea id="logBox" class="log-box" readonly></textarea>
+    </aside>
+
+    <main class="manager-main">
+      <header class="manager-header">
+        <div>
+          <div class="eyebrow">Visual Patch</div>
+          <h2>Reemplazos por item</h2>
+        </div>
+        <div class="side-actions" style="width: 360px;">
+          <button id="saveCsvBtn">Guardar CSV</button>
+          <button id="statusBtn">Estado</button>
+        </div>
+      </header>
+
+      <section class="manager-card">
+        <div class="manager-actions">
+          <button id="buildBtn">Construir MPQ</button>
+          <button id="updateBtn">Aplicar cambios</button>
+          <button id="cacheBtn">Borrar Cache</button>
+          <button id="rollbackBtn">Rollback</button>
+          <button id="disableBtn">Desactivar</button>
+        </div>
+        <div class="status-line" id="statusLine">Listo.</div>
+        <div class="table-wrap">
+          <table class="replace-table">
+            <thead>
+              <tr>
+                <th>Activo</th>
+                <th>ID real</th>
+                <th>Nombre real</th>
+                <th>URL real</th>
+                <th>ID visual</th>
+                <th>Nombre visual</th>
+                <th>URL visual</th>
+                <th>Slot</th>
+                <th>Item.dbc</th>
+                <th>Inv</th>
+                <th>Sheath</th>
+                <th>Nota</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="manager-actions">
+          <button id="enableAllBtn">Activar todo</button>
+          <button id="disableAllBtn">Desactivar todo</button>
+          <button id="swapExampleBtn">Ejemplo swap 10797/12535</button>
+          <button id="frostExampleBtn">Ambos a Frostmourne</button>
+          <button id="openBackupBtn">Backups CSV</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="manager.js"></script>
+</body>
+</html>

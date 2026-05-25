@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transmorph Visual Patch Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .builder-app { display: grid; grid-template-columns: 330px 1fr; height: 100vh; }
+    .builder-main { padding: 12px; min-width: 0; }
+    .builder-panel {
+      border: 1px solid #6d4c18;
+      border-radius: 6px;
+      background: linear-gradient(rgba(22, 17, 12, .96), rgba(9, 8, 7, .98));
+      box-shadow: inset 0 0 0 1px #130d07, inset 0 0 22px rgba(0,0,0,.78);
+    }
+    .builder-form { display: grid; gap: 8px; padding: 10px; }
+    .builder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .replace-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .replace-table th, .replace-table td { border-bottom: 1px solid #342513; padding: 7px; text-align: left; }
+    .replace-table th { color: #ffd100; background: rgba(0,0,0,.28); }
+    .replace-table input { width: 100%; }
+    .builder-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; }
+    .hint { color: #a99673; font-size: 12px; line-height: 1.45; padding: 10px; }
+    .csv-output { height: 120px; resize: none; font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="builder-app">
+    <aside class="roster">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1>Visual Builder</h1>
+          <p>DBC / MPQ por ID</p>
+        </div>
+      </div>
+
+      <div class="side-title">Primer reemplazo</div>
+      <div class="builder-panel builder-form">
+        <label>ID real</label>
+        <input id="sourceItemId" value="10797" />
+        <label>ID visual</label>
+        <input id="visualItemId" value="36942" />
+        <label>Slot</label>
+        <input id="slot" value="main" />
+        <label>Nota</label>
+        <input id="note" value="Sopla Fuego se ve como Frostmourne" />
+        <button id="addRowBtn">Agregar reemplazo</button>
+      </div>
+
+      <div class="side-title">Acciones</div>
+      <div class="side-actions">
+        <button id="loadDefaultBtn">Cargar base</button>
+        <button id="exportCsvBtn">Exportar CSV</button>
+      </div>
+      <div class="hint">
+        Para construir el MPQ ejecuta:<br><br>
+        <code>powershell -ExecutionPolicy Bypass -File D:\Firestorm\Transmorph\tools\Build-VisualItemPatch.ps1</code>
+      </div>
+    </aside>
+
+    <main class="builder-main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Transmorph</div>
+          <h2>Reemplazos visuales</h2>
+        </div>
+      </header>
+
+      <section class="builder-panel">
+        <div class="builder-actions">
+          <button id="enableAllBtn">Activar todo</button>
+          <button id="disableAllBtn">Desactivar todo</button>
+          <button id="addFrostBtn">Sopla Fuego -> Frostmourne</button>
+          <button id="clearBtn">Limpiar tabla</button>
+        </div>
+        <table class="replace-table">
+          <thead>
+            <tr>
+              <th>Activo</th>
+              <th>ID real</th>
+              <th>ID visual</th>
+              <th>Slot</th>
+              <th>Display</th>
+              <th>Inv</th>
+              <th>Sheath</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="builder-form">
+          <div class="side-title">CSV generado</div>
+          <textarea id="csvOutput" class="csv-output"></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="visual-builder.js"></script>
+</body>
+</html>
